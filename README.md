@@ -2,6 +2,8 @@
 
 [English](./README.md) | [Chinese](./README.zh-CN.md)
 
+[Download Latest `.scriptable`](https://github.com/AaronL725/LensCycle/releases/latest/download/LensCycle.scriptable) | [Latest Release](https://github.com/AaronL725/LensCycle/releases/latest) | [Changelog](./CHANGELOG.md) | [Contributing](./CONTRIBUTING.md)
+
 ![License](https://img.shields.io/badge/license-MIT-2ea44f)
 ![Platform](https://img.shields.io/badge/platform-iOS%20%2B%20Scriptable-0a84ff)
 ![Widget](https://img.shields.io/badge/widget-medium-ff453a)
@@ -13,6 +15,16 @@ LensCycle was originally built to track how many days a pair of contact lenses h
 The visual style is inspired by **Trauma Team** from *Cyberpunk 2077*. The icon is embedded directly in the script as Base64, so the project stays lightweight and self-contained with no external asset downloads.
 
 ![LensCycle Demo](demo/demo.jpg)
+
+![LensCycle Animated Demo](demo/demo_sequence.gif)
+
+## Quick Start
+
+If you just want the fastest setup path:
+
+1. Install `Scriptable` from the App Store.
+2. Download the latest [`LensCycle.scriptable`](https://github.com/AaronL725/LensCycle/releases/latest/download/LensCycle.scriptable) file and open it with `Scriptable`.
+3. Add a **medium** Scriptable widget and set its script to `LensCycle`.
 
 ## Why This Exists
 
@@ -206,6 +218,40 @@ Because `Purge` needs a confirmation dialog, tapping the right side launches Scr
 - filter or consumable replacement intervals
 - medication, supplement, or care product rounds
 - anything that should only count when you manually decide it was used
+
+## Use Cases Gallery
+
+Here are a few practical examples beyond the default bi-weekly contact lens setup:
+
+- **Weekly lenses**: set `MAX_DAY = 7` for short replacement cycles
+- **Monthly lenses**: set `MAX_DAY = 30` for longer wear tracking
+- **Razor blade rotation**: count only the days the blade was actually used
+- **Filter replacement**: track active usage days instead of calendar days
+- **Medicine or supplement rounds**: log only the days the item was really taken
+
+LensCycle works best anywhere "days used" matters more than "days passed."
+
+## Troubleshooting
+
+### Why does the right side open Scriptable?
+
+The right-side `Purge` action needs a confirmation dialog. Scriptable has to open the app to show that confirmation before wiping local data.
+
+### Why does the widget not add one day automatically every day?
+
+This project is intentionally manual. It only increments when you tap the left side, so skipped or non-usage days are not counted.
+
+### Why can I not find Scriptable in the share sheet?
+
+Open the iOS share sheet, tap `More`, then enable `Scriptable` in the app list. After that, try opening `LensCycle.scriptable` again.
+
+### Why is the small widget not supported?
+
+The current layout and interaction zones are designed for the medium widget. A small widget does not provide enough space for the left counter area and the right reset area to stay clear and reliable.
+
+### Where is my data stored, and how do I fully clear it?
+
+LensCycle stores its local state in `contactLensData.json` inside Scriptable's documents directory. You can clear it by using the `Purge` action, or by removing the file manually from Scriptable's local storage if needed.
 
 ## Compatibility
 

@@ -1,0 +1,37 @@
+name: Feature Request
+description: Suggest an improvement for docs, release flow, visuals, or the widget experience.
+title: "[Feature] "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Opportunity
+      description: What are you trying to improve?
+      placeholder: Describe the need behind the request.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Idea
+      description: What would you like to see added or changed?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Documentation
+        - Release / distribution
+        - Visual design
+        - Widget interaction
+        - Other
+  - type: textarea
+    id: context
+    attributes:
+      label: Extra Context
+      description: Add examples, screenshots, or similar projects if useful.
+

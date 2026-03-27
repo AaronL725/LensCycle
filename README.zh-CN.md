@@ -2,6 +2,8 @@
 
 [English](./README.md) | [Chinese](./README.zh-CN.md)
 
+[下载最新版 `.scriptable`](https://github.com/AaronL725/LensCycle/releases/latest/download/LensCycle.scriptable) | [最新 Release](https://github.com/AaronL725/LensCycle/releases/latest) | [更新日志](./CHANGELOG.md) | [贡献说明](./CONTRIBUTING.md)
+
 ![License](https://img.shields.io/badge/license-MIT-2ea44f)
 ![Platform](https://img.shields.io/badge/platform-iOS%20%2B%20Scriptable-0a84ff)
 ![Widget](https://img.shields.io/badge/widget-medium-ff453a)
@@ -13,6 +15,16 @@
 视觉风格基于《Cyberpunk 2077》中的 **Trauma Team** 氛围设计。图标直接以 Base64 内嵌在脚本里，不依赖任何外部图片资源或网络下载，轻量且完整自包含。
 
 ![LensCycle Demo](demo/demo.jpg)
+
+![LensCycle Animated Demo](demo/demo_sequence.gif)
+
+## 快速开始
+
+如果你只想用最短路径完成安装：
+
+1. 先从 App Store 安装 `Scriptable`
+2. 下载最新版 [`LensCycle.scriptable`](https://github.com/AaronL725/LensCycle/releases/latest/download/LensCycle.scriptable)，并选择使用 `Scriptable` 打开
+3. 添加一个 **中号** Scriptable 小组件，并将脚本设置为 `LensCycle`
 
 ## 为什么这个脚本有用
 
@@ -204,6 +216,40 @@ contactLensData.json
 - 滤芯或耗材更换间隔
 - 药盒、保健品、护理品使用轮次
 - 任何“只有手动使用时才应该累计”的东西
+
+## 使用场景示例
+
+除了默认的双周抛隐形眼镜，这个项目也适合下面这些场景：
+
+- **周抛镜片**：将 `MAX_DAY = 7`
+- **月抛镜片**：将 `MAX_DAY = 30`
+- **剃须刀片轮换**：只统计真正使用过的天数
+- **滤芯更换周期**：统计活跃使用天，而不是自然日
+- **药品或保健品轮次**：只记录真实服用或使用的天数
+
+只要你的需求更接近“用了几天”，而不是“过去了几天”，LensCycle 就很适合。
+
+## 常见问题
+
+### 为什么点右侧会跳转到 Scriptable？
+
+因为右侧 `Purge` 需要先弹出确认框。Scriptable 必须打开 App，才能显示确认框并执行清空动作。
+
+### 为什么组件不会每天自动加 1？
+
+这是刻意设计成手动记录的。只有点击左侧区域才会增加一天，因此停戴或未使用的日子不会被自动算进去。
+
+### 为什么分享菜单里找不到 Scriptable？
+
+打开 iOS 分享菜单后，点 `更多`，然后在 App 列表里启用 `Scriptable`。启用后再次打开 `LensCycle.scriptable` 即可。
+
+### 为什么不支持小号组件？
+
+当前布局和左右分区点击逻辑都是按中号组件设计的。小号组件空间不足，无法保证左侧计数区和右侧重置区都保持清晰可用。
+
+### 数据保存在哪里，如何彻底清空？
+
+LensCycle 会把本地状态保存在 Scriptable 文稿目录中的 `contactLensData.json`。平时可以直接使用 `Purge` 清空；如果需要彻底移除，也可以在 Scriptable 的本地文件里手动删除该文件。
 
 ## 兼容性与注意事项
 

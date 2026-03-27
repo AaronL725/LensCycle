@@ -1,0 +1,42 @@
+name: Repo Health
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate required files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f README.md
+          test -f README.zh-CN.md
+          test -f CHANGELOG.md
+          test -f CONTRIBUTING.md
+          test -f LensCycle.scriptable
+          test -f demo/demo.jpg
+          test -f demo/demo_initial.jpg
+          test -f demo/demo_max.jpg
+          test -f demo/demo_purge.jpg
+          test -f docs/github-metadata.json
+          test -f docs/release-notes/v1.0.0.md
+
+      - name: Validate README markers
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q "Download Latest" README.md
+          grep -q "## Quick Start" README.md
+          grep -q "## Troubleshooting" README.md
+          grep -q "下载最新版" README.zh-CN.md
+          grep -q "## 快速开始" README.zh-CN.md
+          grep -q "## 常见问题" README.zh-CN.md
+          grep -q '"name" : "LensCycle"' LensCycle.scriptable
+          grep -q '"script" :' LensCycle.scriptable
