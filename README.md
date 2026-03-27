@@ -1,219 +1,221 @@
 # LensCycle
 
+[English](./README.md) | [Chinese](./README.zh-CN.md)
+
 ![License](https://img.shields.io/badge/license-MIT-2ea44f)
 ![Platform](https://img.shields.io/badge/platform-iOS%20%2B%20Scriptable-0a84ff)
 ![Widget](https://img.shields.io/badge/widget-medium-ff453a)
 
-一个为 iPhone `Scriptable` 中号桌面组件设计的手动日数记录器。
+A cyberpunk-style manual day tracker designed for the **Scriptable** medium widget on iPhone.
 
-它最初用于记录隐形眼镜已经佩戴了几天，但并不局限于隐形眼镜。只要修改脚本中的 `MAX_DAY`，它也可以用来追踪任何需要“手动累计使用天数”的物品，例如护理周期、耗材轮换、药盒周期、实验记录或习惯打卡。
+LensCycle was originally built to track how many days a pair of contact lenses has actually been worn, but it is not limited to contact lenses. By changing `MAX_DAY`, you can use it to track any item that should only count up when you manually use it, such as care cycles, consumables, replacement intervals, medication rounds, or habit streaks that should not auto-increase by calendar date.
 
-视觉风格基于《Cyberpunk 2077》中的 **Trauma Team** 氛围设计，图标直接以 Base64 内嵌在脚本里，不依赖任何外部图片资源、网络请求或额外安装步骤。
+The visual style is inspired by **Trauma Team** from *Cyberpunk 2077*. The icon is embedded directly in the script as Base64, so the project stays lightweight and self-contained with no external asset downloads.
 
 ![LensCycle Demo](demo/demo.jpg)
 
-## 为什么这个脚本有用
+## Why This Exists
 
-很多“按天数更换”的物品并不适合简单按日历自动累加。
+Many "replace every N days" items should not be tracked by automatic calendar progression.
 
-- 隐形眼镜停戴几天，不应该自动算进周期
-- 某一天忘记记录，需要可以连续补点几次
-- 到达上限时，应该明确显示已经用满
-- 需要一个足够轻量、直接放在桌面的可视化入口
+- Contact lenses should not keep counting on days you do not wear them.
+- If you forget to log a day, you should be able to tap multiple times to catch up.
+- Once the limit is reached, the widget should clearly tell you it is maxed out.
+- The tracker should live on the Home Screen and stay fast, simple, and local.
 
-LensCycle 的逻辑正是围绕这个场景设计的：
+LensCycle is built around that exact workflow:
 
-- 手动点击才会累计
-- 停用期间不会自动增加
-- 支持连续点击补记
-- 达到上限后显示 `MAX`
-- 再点击一次即可重新开始
+- It only increments when you tap.
+- It does not auto-increase while unused.
+- It supports repeated taps for manual catch-up.
+- It shows `MAX` at the configured limit.
+- One more tap after max starts a fresh cycle.
 
-## 功能特性
+## Features
 
-- 为 `Scriptable` 中号组件优化的双区域交互布局
-- 左侧点击 `Day N` 区域，手动 `+1 day`
-- 右侧点击 Trauma Team 标志，执行 `Purge` 强制初始化
-- 下方显示最近一次更新的时间
-- 数据仅保存在本地 JSON 文件中
-- 无网络请求、无额外依赖、无外部图标文件
-- `MAX_DAY` 可自由修改，适合记录任意周期型物品
+- Built for the `Scriptable` **medium widget** on iPhone
+- Left panel tap to add `+1 day`
+- Right panel tap on the Trauma Team logo to `Purge` and reset the record
+- Displays the timestamp of the latest increment
+- Stores data locally in a JSON file
+- No network requests, no dependencies, no external icon file
+- `MAX_DAY` is editable for any custom cycle length
 
-## 效果展示
+## Screenshots
 
-### 初始状态
+### Initial state
 
 ![Initial State](demo/demo_initial.jpg)
 
-### 日常使用中
+### In use
 
 ![In Progress](demo/demo.jpg)
 
-### 达到上限
+### Max reached
 
-当计数达到 `MAX_DAY` 时，组件会显示 `MAX`。
+When the count reaches `MAX_DAY`, the widget displays `MAX`.
 
 ![Max State](demo/demo_max.jpg)
 
-### Purge 重置确认
+### Purge confirmation
 
-点击右侧 Trauma Team 标志后，Scriptable 会弹出确认框，避免误清空记录。
+Tapping the Trauma Team logo opens a confirmation dialog before wiping the record.
 
 ![Purge Dialog](demo/demo_purge.jpg)
 
-## 安装与使用
+## Installation
 
-### 1. 安装 Scriptable
+### 1. Install Scriptable
 
-先在 iPhone 上从 App Store 下载 `Scriptable`：
+Download `Scriptable` from the App Store on your iPhone:
 
 - App Store: https://apps.apple.com/us/app/scriptable/id1405459188
 
-### 2. 导入 `LensCycle.scriptable`
+### 2. Import `LensCycle.scriptable`
 
-这份仓库中的 [`LensCycle.scriptable`](./LensCycle.scriptable) 是 Scriptable 可直接识别的导出脚本文件。
+[`LensCycle.scriptable`](./LensCycle.scriptable) is a Scriptable export file that can be imported directly into the app.
 
-推荐导入方式：
+Recommended import flow:
 
-1. 在 iPhone 上下载 `LensCycle.scriptable`
-2. 在“文件”App 中找到该文件
-3. 点击分享或“打开方式”
-4. 选择 `Scriptable`
-5. Scriptable 会自动导入脚本
+1. Download `LensCycle.scriptable` on your iPhone.
+2. Open the file in the Files app.
+3. Tap Share or Open In.
+4. Choose `Scriptable`.
+5. Scriptable will import the script automatically.
 
-如果系统没有直接出现 `Scriptable`：
+If `Scriptable` does not show up immediately:
 
-1. 先点击“共享”
-2. 选择“更多”
-3. 在可用 App 列表中启用 `Scriptable`
-4. 再次使用 `Scriptable` 打开该文件
+1. Tap Share.
+2. Tap More.
+3. Enable `Scriptable` in the app list.
+4. Open the file again with `Scriptable`.
 
-### 3. 首次运行一次脚本
+### 3. Run the script once
 
-导入后，建议先在 Scriptable 中手动打开 `LensCycle` 并运行一次：
+After importing, open `LensCycle` in Scriptable and run it once manually.
 
-- 这样可以确认脚本已成功导入
-- 可以直接看到中号组件预览
-- 也能先验证界面是否符合预期
+This helps you:
 
-### 4. 添加中号组件
+- confirm that the import worked
+- preview the medium widget layout
+- verify that the UI looks correct before placing it on your Home Screen
 
-将 Scriptable 中号组件添加到 iPhone 桌面，或者 iOS 最左侧的“今天视图”页面：
+### 4. Add the medium widget
 
-1. 长按桌面空白区域
-2. 点击左上角 `+`
-3. 搜索 `Scriptable`
-4. 选择 **中号** 组件
-5. 将组件添加到桌面或今天视图
+Add a Scriptable **medium** widget to your iPhone Home Screen, or to the leftmost iOS Today View page:
 
-不要选择小号组件。这个项目的布局与左右分区点击逻辑都是按中号组件设计的。
+1. Long-press on an empty area of the Home Screen.
+2. Tap the `+` button.
+3. Search for `Scriptable`.
+4. Choose the **medium** widget size.
+5. Add it to the Home Screen or Today View.
 
-### 5. 指定脚本为 LensCycle
+Do not use the small widget. This project's layout and left/right interaction model are designed specifically for the medium widget.
 
-添加完 Scriptable 组件后：
+### 5. Assign the script
 
-1. 长按该组件
-2. 选择“编辑小组件”
-3. 在 `Script` 一项中选择 `LensCycle`
-4. 关闭编辑界面
+After adding the Scriptable widget:
 
-完成后，组件就会显示本项目的界面。
+1. Long-press the widget.
+2. Choose `Edit Widget`.
+3. Set `Script` to `LensCycle`.
+4. Close the edit panel.
 
-## 交互说明
+The widget will now render this project.
 
-### 左侧区域：增加一天
+## How To Use
 
-点击左侧 `Day N` 区域：
+### Left side: add one day
 
-- 当前天数 `+1`
-- 同时更新下方“最近一次更新时间”
-- 如果漏记了，可以连续点击多次补记
+Tap the `Day N` area on the left:
 
-### 满额后：再点一次即重置
+- the day count increases by `1`
+- the latest update timestamp is refreshed
+- you can tap multiple times if you forgot to log earlier usage
 
-默认 `MAX_DAY = 14`。
+### After max: one more tap resets it
 
-- 当天数达到 14 时，会显示 `MAX`
-- 此时再次点击左侧区域，会将计数重置为 `0`
+The default value is `MAX_DAY = 14`.
 
-这很适合双周抛隐形眼镜，也适合任何固定上限的周期记录。
+- when the count reaches `14`, the widget shows `MAX`
+- the next tap on the left panel resets the cycle to `0`
 
-### 右侧区域：Purge 强制初始化
+That makes it a natural fit for bi-weekly contact lenses, while still working for any fixed-length usage cycle.
 
-点击右侧 Trauma Team 标志：
+### Right side: Purge reset
 
-- 会通过 Scriptable URL Scheme 执行脚本
-- 弹出 `Purge Log?` 确认框
-- 选择 `PURGE` 后，将当前记录强制清零
+Tap the Trauma Team logo on the right:
 
-## 自定义
+- the script runs through Scriptable URL Scheme
+- a `Purge Log?` confirmation dialog appears
+- choosing `PURGE` force-resets the current record
 
-### 修改最大天数
+## Customization
 
-打开 [`LensCycle.scriptable`](./LensCycle.scriptable)，找到：
+### Change the maximum number of days
+
+Open [`LensCycle.scriptable`](./LensCycle.scriptable) and find:
 
 ```javascript
 const MAX_DAY = 14
 ```
 
-按需求改成任意数字即可，例如：
+Change it to any number you want, for example:
 
-- `7`：周抛
-- `14`：双周抛
-- `30`：月抛
-- `90`：季度耗材
+- `7` for weekly lenses
+- `14` for bi-weekly lenses
+- `30` for monthly lenses
+- `90` for a quarterly supply or any longer cycle
 
-### 数据存储位置
+### Local data storage
 
-脚本会在 Scriptable 的本地文稿目录中保存一个 JSON 文件：
+The script stores its data in Scriptable's local documents directory as:
 
 ```text
 contactLensData.json
 ```
 
-其中记录：
+It keeps:
 
-- 当前天数 `day`
-- 最近一次累计时间 `lastIncrementAt`
+- the current count in `day`
+- the most recent increment time in `lastIncrementAt`
 
-这意味着：
+That means:
 
-- 数据完全本地保存
-- 不依赖网络
-- 不会因为你几天没点就自动累加
+- all data stays local
+- no network is required
+- the count does not increase unless you explicitly tap it
 
-## 实现说明
+## Implementation Notes
 
-这个脚本并不是普通“静态展示组件”，而是利用了 Scriptable 提供的组件能力与 URL Scheme：
+This is not just a static widget. It uses Scriptable's widget APIs and URL Scheme support:
 
-- 使用 `ListWidget` 构建中号组件界面
-- 使用 `WidgetStack.url` 为左右区域分别设置点击动作
-- 使用 `scriptable:///run?...` 触发 `increment` / `forceReset`
-- 使用 `args.queryParameters` 读取动作参数
-- 使用 `Script.setWidget(widget)` 输出最终组件
+- `ListWidget` builds the medium widget UI
+- `WidgetStack.url` assigns tap actions to the left and right areas
+- `scriptable:///run?...` triggers `increment` and `forceReset`
+- `args.queryParameters` reads the action parameters
+- `Script.setWidget(widget)` outputs the final widget
 
-因为右侧 `Purge` 需要弹出确认框，所以点击后会唤起 Scriptable 执行对应动作，这是当前设计的一部分，不是异常行为。
+Because `Purge` needs a confirmation dialog, tapping the right side launches Scriptable to execute the action. That is expected behavior.
 
-## 适合用来记录什么
+## Good Use Cases
 
-- 隐形眼镜佩戴天数
-- 美瞳护理周期
-- 剃须刀片使用周期
-- 滤芯或耗材更换周期
-- 药盒、保健品、护理品使用轮次
-- 任何“只有手动使用时才应该累计”的东西
+- contact lens wear tracking
+- cosmetic lens care cycles
+- razor blade replacement cycles
+- filter or consumable replacement intervals
+- medication, supplement, or care product rounds
+- anything that should only count when you manually decide it was used
 
-## 兼容性与注意事项
+## Compatibility
 
-- 面向 iPhone / iOS 上的 Scriptable 使用
-- 当前界面是为 **中号组件** 设计的
-- 不建议用于小号组件，否则无法保持当前的分区布局与交互体验
-- 组件刷新仍然受 iOS 系统调度影响，但点击动作会立即触发脚本运行
-- 左右分区点击依赖 Scriptable 对中号组件交互区域的支持
+- Intended for iPhone and iOS users of Scriptable
+- The current layout is designed for the **medium widget**
+- Small widgets are not recommended for this interaction model
+- Widget refresh timing is still subject to iOS scheduling
+- Tap actions run immediately when the widget interaction is triggered
 
-## 参考资料
-
-以下文档有助于理解这个脚本的实现方式：
+## References
 
 - Scriptable App Store: https://apps.apple.com/us/app/scriptable/id1405459188
 - Scriptable Docs / ListWidget: https://docs.scriptable.app/listwidget/
@@ -224,4 +226,4 @@ contactLensData.json
 
 ## License
 
-本项目采用 [MIT License](./LICENSE) 开源。
+This project is released under the [MIT License](./LICENSE).
